@@ -1,0 +1,41 @@
+---
+/**
+ * Find Later's pages moved to robsansom.com/apps/find-later/ (November 2026).
+ * Every old address forwards to its match there, so links in old app builds
+ * (the de/es/fr/ja legal pages), the App Store and search results keep working
+ * until getfindlater.com lapses on 17 June 2027.
+ * GitHub Pages cannot send server redirects, so each page is an instant
+ * meta refresh with a canonical link (search engines treat it as moved).
+ * public/CNAME stays so getfindlater.com keeps serving these pages.
+ */
+export function getStaticPaths() {
+  const pages = ['', 'support/', 'privacy/', 'terms/'];
+  const locales = ['', 'fr/', 'es/', 'de/', 'ja/'];
+  return locales.flatMap((locale) =>
+    pages.map((page) => {
+      const path = locale + page;
+      return { params: { path: path.replace(/\/$/, '') || undefined }, props: { path } };
+    })
+  );
+}
+
+const { path } = Astro.props as { path: string };
+const target = 'https://robsansom.com/apps/find-later/' + path;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="google-site-verification" content="BE2M4UNscJpRtsGS64I6bUqVgynn54dSU9icrgAT3d0" />
+    <meta name="msvalidate.01" content="DF67800CD5228B899B9182DE2CD27038" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find Later has moved</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ target }}>location.replace(target + location.hash);</script>
+  </head>
+  <body>
+    <p>Find Later has moved. <a href={target}>Continue to the new page</a>.</p>
+  </body>
+</html>
